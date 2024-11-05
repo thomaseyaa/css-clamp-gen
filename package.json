@@ -10,14 +10,20 @@
     "build": "tsc",
     "test": "node --experimental-vm-modules node_modules/.bin/jest --config jest.config.js"
   },
-  "keywords": ["css", "clamp", "fluid", "typography", "responsive"],
+  "keywords": [
+    "css",
+    "clamp",
+    "fluid",
+    "typography",
+    "responsive"
+  ],
   "author": "Thomas Eyaa",
   "license": "MIT",
   "devDependencies": {
-    "@types/node": "^18.0.0",
-    "typescript": "^5.0.0",
-    "jest": "^29.0.0",
-    "@types/jest": "^29.0.0",
-    "ts-jest": "^29.0.0"
+    "@types/jest": "29.5.14",
+    "@types/node": "22.9.0",
+    "jest": "29.7.0",
+    "ts-jest": "29.2.5",
+    "typescript": "5.6.3"
   }
 }
