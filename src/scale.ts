@@ -1,4 +1,4 @@
-import { generateClamp } from "./index";
+import { generateClamp } from "./clamp";
 
 export interface ScaleStep {
   name: string;
