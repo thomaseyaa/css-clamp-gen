@@ -20,12 +20,14 @@ export interface ModularScaleOptions {
   steps: number; // how many steps above base (e.g. 8)
   belowBase?: number; // optional steps below (e.g. 2)
   fluidFactor?: number; // max viewport size = base * (ratio ** step) * fluidFactor
+  fluidRatio?: ScaleRatio | number; // overrides fluidFactor with a second ratio applied at max viewport
 }
 
 const DEFAULT_FLUID_FACTOR = 1.25;
 
 // Build a modular scale (e.g. minor-third or golden ratio) where each step is
-// fluid between a min size and a max size derived from ratio + fluidFactor.
+// fluid between a min size (using `ratio`) and a max size (using `ratio` * `fluidFactor`,
+// or a second `fluidRatio` if provided).
 export function buildModularScale(options: ModularScaleOptions): ScaleStep[] {
   const {
     base,
@@ -33,14 +35,17 @@ export function buildModularScale(options: ModularScaleOptions): ScaleStep[] {
     steps,
     belowBase = 0,
     fluidFactor = DEFAULT_FLUID_FACTOR,
+    fluidRatio,
   } = options;
 
-  const r = typeof ratio === "number" ? ratio : SCALE_RATIOS[ratio];
+  const r = resolveRatio(ratio);
+  const fr = fluidRatio !== undefined ? resolveRatio(fluidRatio) : undefined;
   const result: ScaleStep[] = [];
 
   for (let i = -belowBase; i <= steps; i++) {
     const min = base * Math.pow(r, i);
-    const max = min * fluidFactor;
+    const max =
+      fr !== undefined ? base * Math.pow(fr, i) : min * fluidFactor;
     result.push({
       name: nameForStep(i),
       min: roundRem(min),
@@ -51,11 +56,15 @@ export function buildModularScale(options: ModularScaleOptions): ScaleStep[] {
   return result;
 }
 
+function resolveRatio(r: ScaleRatio | number): number {
+  return typeof r === "number" ? r : SCALE_RATIOS[r];
+}
+
 function roundRem(v: number): number {
   return Math.round(v * 10000) / 10000;
 }
 
-// Names map roughly to Tailwind text utilities for steps -2..9.
+// Names map roughly to Tailwind text utilities for steps -2..10.
 const STEP_NAMES: Record<number, string> = {
   [-2]: "xs",
   [-1]: "sm",
