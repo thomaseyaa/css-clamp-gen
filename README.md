@@ -20,25 +20,64 @@ npx css-clamp-gen 16 32 --px
 
 # Custom viewport range
 npx css-clamp-gen 1 3 --min-vp 375 --max-vp 1440
+
+# Generate a full Tailwind-style fluid type scale
+npx css-clamp-gen --scale tailwind
 ```
 
 ## Programmatic API
 
-```ts
-import { generateClamp, generateFluidScale } from "css-clamp-gen";
+### Single value
 
-// Single value
+```ts
+import { generateClamp } from "css-clamp-gen";
+
 const fontSize = generateClamp({ minSize: 1, maxSize: 2 });
 // "clamp(1rem, 0.6667rem + 1.0417vw, 2rem)"
-
-// Full type scale
-const scale = generateFluidScale([
-  { name: "sm", min: 0.875, max: 1 },
-  { name: "base", min: 1, max: 1.25 },
-  { name: "lg", min: 1.25, max: 2 },
-  { name: "xl", min: 1.5, max: 3 },
-]);
 ```
+
+### Custom fluid scale
+
+```ts
+import { buildScale } from "css-clamp-gen";
+
+const scale = buildScale({
+  steps: [
+    { name: "sm", min: 0.875, max: 1 },
+    { name: "base", min: 1, max: 1.25 },
+    { name: "lg", min: 1.25, max: 2 },
+    { name: "xl", min: 1.5, max: 3 },
+  ],
+});
+```
+
+### Tailwind-style preset
+
+```ts
+import { buildScale, TAILWIND_TYPOGRAPHY } from "css-clamp-gen";
+
+const scale = buildScale({ steps: TAILWIND_TYPOGRAPHY });
+// { xs: "clamp(...)", sm: "...", base: "...", ..., "9xl": "..." }
+```
+
+### Modular scale (musical ratios)
+
+```ts
+import { buildModularScale, buildScale } from "css-clamp-gen";
+
+const steps = buildModularScale({
+  base: 1, // 1rem
+  ratio: "perfect-fourth", // 1.333
+  steps: 6, // base + 6 steps up
+  belowBase: 2, // 2 steps below (xs, sm)
+});
+
+const scale = buildScale({ steps });
+```
+
+Supported ratios: `minor-second`, `major-second`, `minor-third`, `major-third`,
+`perfect-fourth`, `augmented-fourth`, `perfect-fifth`, `golden`. You can also
+pass any numeric ratio.
 
 ## License
 
