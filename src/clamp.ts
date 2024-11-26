@@ -36,10 +36,16 @@ export function generateClamp(options: ClampOptions): string {
     maxViewport,
   );
 
-  const preferred =
-    interceptRem >= 0
-      ? `${interceptRem}rem + ${slopeVw}vw`
-      : `${slopeVw}vw - ${round(Math.abs(interceptRem))}rem`;
+  let preferred: string;
+  if (slopeVw === 0) {
+    // Edge case: rounded slope collapses to 0 (sizes almost equal). Fall back
+    // to the intercept so we don't emit an empty `+ 0vw` term.
+    preferred = `${interceptRem}rem`;
+  } else if (interceptRem >= 0) {
+    preferred = `${interceptRem}rem + ${slopeVw}vw`;
+  } else {
+    preferred = `${slopeVw}vw - ${round(Math.abs(interceptRem))}rem`;
+  }
 
   return `clamp(${minRem}rem, ${preferred}, ${maxRem}rem)`;
 }
