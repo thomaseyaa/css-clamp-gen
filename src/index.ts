@@ -9,8 +9,11 @@ export { TAILWIND_TYPOGRAPHY } from "./typography";
 export { buildModularScale, SCALE_RATIOS } from "./presets";
 export type { ScaleRatio, ModularScaleOptions } from "./presets";
 
-export { toTailwindConfig } from "./output/tailwind";
-export type { TailwindOutputOptions } from "./output/tailwind";
+export { toTailwindConfig, toTailwindConfigMulti } from "./output/tailwind";
+export type {
+  TailwindOutputOptions,
+  TailwindThemeKey,
+} from "./output/tailwind";
 
 // Back-compat thin wrapper for the original 0.x API.
 import { buildScale } from "./scale";
