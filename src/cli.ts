@@ -3,6 +3,7 @@
 import { generateClamp } from "./index";
 import { buildScale } from "./scale";
 import { TAILWIND_TYPOGRAPHY } from "./typography";
+import { toTailwindConfig } from "./output/tailwind";
 
 const args = process.argv.slice(2);
 
@@ -12,19 +13,23 @@ function help(): void {
 
   Usage:
     css-clamp-gen <min> <max> [options]
-    css-clamp-gen --scale <preset>
+    css-clamp-gen --scale <preset> [options]
 
   Options:
-    --px              Input values are in px (default: rem)
-    --min-vp <value>  Min viewport in px (default: 320)
-    --max-vp <value>  Max viewport in px (default: 1280)
-    --root <value>    Root font size in px (default: 16)
-    --scale <preset>  Generate a full scale ("tailwind")
+    --px               Input values are in px (default: rem)
+    --min-vp <value>   Min viewport in px (default: 320)
+    --max-vp <value>   Max viewport in px (default: 1280)
+    --root <value>     Root font size in px (default: 16)
+    --scale <preset>   Generate a full scale ("tailwind")
+    --format <fmt>     Output format: clamp | tailwind (default: clamp)
+    --theme <key>      Tailwind theme key (default: fontSize)
 
   Examples:
     css-clamp-gen 1 2
     css-clamp-gen 16 32 --px
     css-clamp-gen --scale tailwind
+    css-clamp-gen --scale tailwind --format tailwind
+    css-clamp-gen --scale tailwind --format tailwind --theme spacing
   `);
 }
 
@@ -39,26 +44,38 @@ if (args.length === 0 || args.includes("--help") || args.includes("-h")) {
   process.exit(args.includes("--help") || args.includes("-h") ? 0 : 1);
 }
 
+const format = (getFlag("--format") ?? "clamp") as "clamp" | "tailwind";
+if (format !== "clamp" && format !== "tailwind") {
+  console.error(`  Error: unknown format "${format}"`);
+  process.exit(1);
+}
+
 const scaleArg = getFlag("--scale");
+const minViewport = parseInt(getFlag("--min-vp") ?? "320");
+const maxViewport = parseInt(getFlag("--max-vp") ?? "1280");
 
 if (scaleArg) {
-  const minViewport = parseInt(getFlag("--min-vp") ?? "320");
-  const maxViewport = parseInt(getFlag("--max-vp") ?? "1280");
+  if (scaleArg !== "tailwind") {
+    console.error(`  Error: unknown scale preset "${scaleArg}"`);
+    process.exit(1);
+  }
 
-  if (scaleArg === "tailwind") {
-    const scale = buildScale({
-      steps: TAILWIND_TYPOGRAPHY,
-      minViewport,
-      maxViewport,
-    });
-    for (const [name, value] of Object.entries(scale)) {
-      console.log(`${name.padEnd(6)} ${value}`);
-    }
+  const scale = buildScale({
+    steps: TAILWIND_TYPOGRAPHY,
+    minViewport,
+    maxViewport,
+  });
+
+  if (format === "tailwind") {
+    const theme = getFlag("--theme") ?? "fontSize";
+    console.log(toTailwindConfig(scale, { theme, fullConfig: true }));
     process.exit(0);
   }
 
-  console.error(`  Error: unknown scale preset "${scaleArg}"`);
-  process.exit(1);
+  for (const [name, value] of Object.entries(scale)) {
+    console.log(`${name.padEnd(6)} ${value}`);
+  }
+  process.exit(0);
 }
 
 if (args.length < 2) {
@@ -69,9 +86,6 @@ if (args.length < 2) {
 const minSize = parseFloat(args[0]);
 const maxSize = parseFloat(args[1]);
 const unit = args.includes("--px") ? ("px" as const) : ("rem" as const);
-
-const minViewport = parseInt(getFlag("--min-vp") ?? "320");
-const maxViewport = parseInt(getFlag("--max-vp") ?? "1280");
 const rootFontSize = parseInt(getFlag("--root") ?? "16");
 
 try {
