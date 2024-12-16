@@ -60,6 +60,24 @@ const scale = buildScale({ steps: TAILWIND_TYPOGRAPHY });
 // { xs: "clamp(...)", sm: "...", base: "...", ..., "9xl": "..." }
 ```
 
+### Output as Tailwind config
+
+```ts
+import { buildScale, toTailwindConfig, TAILWIND_TYPOGRAPHY } from "css-clamp-gen";
+
+const scale = buildScale({ steps: TAILWIND_TYPOGRAPHY });
+const snippet = toTailwindConfig(scale, { theme: "fontSize", fullConfig: true });
+// /** @type {import('tailwindcss').Config} */
+// module.exports = { theme: { extend: { fontSize: { xs: "clamp(...)", ... } } } };
+```
+
+Or straight from the CLI:
+
+```bash
+npx css-clamp-gen --scale tailwind --format tailwind > tailwind.fluid.cjs
+npx css-clamp-gen --scale tailwind --format tailwind --theme spacing
+```
+
 ### Modular scale (musical ratios)
 
 ```ts
