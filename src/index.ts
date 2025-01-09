@@ -15,6 +15,9 @@ export type {
   TailwindThemeKey,
 } from "./output/tailwind";
 
+export { toCssVariables } from "./output/css";
+export type { CssOutputOptions } from "./output/css";
+
 export {
   registerFormatter,
   getFormatter,

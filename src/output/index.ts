@@ -30,6 +30,7 @@ export function listFormatters(): string[] {
 // Default formatters get registered eagerly so importing this module is enough
 // to pull them in.
 import { toTailwindConfig } from "./tailwind";
+import { toCssVariables } from "./css";
 
 registerFormatter("clamp", (scale) =>
   Object.entries(scale)
@@ -42,5 +43,13 @@ registerFormatter("tailwind", (scale, ctx) =>
     theme: ctx.options?.theme ?? "fontSize",
     fullConfig: ctx.options?.full !== "false",
     prefix: ctx.options?.prefix ?? "",
+  }),
+);
+
+registerFormatter("css", (scale, ctx) =>
+  toCssVariables(scale, {
+    prefix: ctx.options?.prefix ?? "--",
+    wrap: ctx.options?.wrap !== "false",
+    selector: ctx.options?.selector ?? ":root",
   }),
 );
