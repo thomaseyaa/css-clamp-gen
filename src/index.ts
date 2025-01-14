@@ -18,6 +18,14 @@ export type {
 export { toCssVariables } from "./output/css";
 export type { CssOutputOptions } from "./output/css";
 
+export { toDtcg, toDtcgDocument } from "./output/dtcg";
+export type {
+  DtcgOutputOptions,
+  DtcgToken,
+  DtcgGroup,
+  DtcgDocument,
+} from "./output/dtcg";
+
 export {
   registerFormatter,
   getFormatter,

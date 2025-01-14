@@ -31,6 +31,7 @@ export function listFormatters(): string[] {
 // to pull them in.
 import { toTailwindConfig } from "./tailwind";
 import { toCssVariables } from "./css";
+import { toDtcg } from "./dtcg";
 
 registerFormatter("clamp", (scale) =>
   Object.entries(scale)
@@ -51,5 +52,12 @@ registerFormatter("css", (scale, ctx) =>
     prefix: ctx.options?.prefix ?? "--",
     wrap: ctx.options?.wrap !== "false",
     selector: ctx.options?.selector ?? ":root",
+  }),
+);
+
+registerFormatter("dtcg", (scale, ctx) =>
+  toDtcg(scale, {
+    group: ctx.options?.group ?? "fontSize",
+    type: ctx.options?.type ?? "dimension",
   }),
 );
