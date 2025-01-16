@@ -21,6 +21,7 @@ export type { CssOutputOptions } from "./output/css";
 export { toDtcg, toDtcgDocument } from "./output/dtcg";
 export type {
   DtcgOutputOptions,
+  DtcgType,
   DtcgToken,
   DtcgGroup,
   DtcgDocument,
