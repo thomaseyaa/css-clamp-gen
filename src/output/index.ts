@@ -27,37 +27,7 @@ export function listFormatters(): string[] {
   return [...registry.keys()];
 }
 
-// Default formatters get registered eagerly so importing this module is enough
-// to pull them in.
-import { toTailwindConfig } from "./tailwind";
-import { toCssVariables } from "./css";
-import { toDtcg, DtcgType } from "./dtcg";
-
-registerFormatter("clamp", (scale) =>
-  Object.entries(scale)
-    .map(([name, value]) => `${name.padEnd(6)} ${value}`)
-    .join("\n"),
-);
-
-registerFormatter("tailwind", (scale, ctx) =>
-  toTailwindConfig(scale, {
-    theme: ctx.options?.theme ?? "fontSize",
-    fullConfig: ctx.options?.full !== "false",
-    prefix: ctx.options?.prefix ?? "",
-  }),
-);
-
-registerFormatter("css", (scale, ctx) =>
-  toCssVariables(scale, {
-    prefix: ctx.options?.prefix ?? "--",
-    wrap: ctx.options?.wrap !== "false",
-    selector: ctx.options?.selector ?? ":root",
-  }),
-);
-
-registerFormatter("dtcg", (scale, ctx) =>
-  toDtcg(scale, {
-    group: ctx.options?.group ?? "fontSize",
-    type: (ctx.options?.type as DtcgType) ?? "dimension",
-  }),
-);
+// Eagerly register built-in formatters. Keeping them in a dedicated module
+// makes it easy to add new ones without touching the registry plumbing.
+import { registerBuiltins } from "./builtins";
+registerBuiltins(registerFormatter);
