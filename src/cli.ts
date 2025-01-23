@@ -3,7 +3,7 @@
 import { generateClamp } from "./index";
 import { buildScale } from "./scale";
 import { TAILWIND_TYPOGRAPHY } from "./typography";
-import { toTailwindConfig } from "./output/tailwind";
+import { getFormatter, listFormatters } from "./output";
 
 const args = process.argv.slice(2);
 
@@ -21,15 +21,18 @@ function help(): void {
     --max-vp <value>   Max viewport in px (default: 1280)
     --root <value>     Root font size in px (default: 16)
     --scale <preset>   Generate a full scale ("tailwind")
-    --format <fmt>     Output format: clamp | tailwind (default: clamp)
+    --format <fmt>     Output format: ${listFormatters().join(" | ")}
     --theme <key>      Tailwind theme key (default: fontSize)
+    --prefix <value>   Variable / utility prefix
+    --group <key>      DTCG token group (default: fontSize)
 
   Examples:
     css-clamp-gen 1 2
     css-clamp-gen 16 32 --px
     css-clamp-gen --scale tailwind
-    css-clamp-gen --scale tailwind --format tailwind
     css-clamp-gen --scale tailwind --format tailwind --theme spacing
+    css-clamp-gen --scale tailwind --format css --prefix fluid-
+    css-clamp-gen --scale tailwind --format dtcg --group fontSize
   `);
 }
 
@@ -44,10 +47,14 @@ if (args.length === 0 || args.includes("--help") || args.includes("-h")) {
   process.exit(args.includes("--help") || args.includes("-h") ? 0 : 1);
 }
 
-const format = (getFlag("--format") ?? "clamp") as "clamp" | "tailwind";
-if (format !== "clamp" && format !== "tailwind") {
-  console.error(`  Error: unknown format "${format}"`);
-  process.exit(1);
+const formatName = getFlag("--format") ?? "clamp";
+
+const formatterOptions: Record<string, string> = {};
+for (const key of ["theme", "prefix", "group", "selector", "type", "full", "wrap"]) {
+  const value = getFlag(`--${key}`);
+  if (value !== undefined) {
+    formatterOptions[key] = value;
+  }
 }
 
 const scaleArg = getFlag("--scale");
@@ -66,16 +73,15 @@ if (scaleArg) {
     maxViewport,
   });
 
-  if (format === "tailwind") {
-    const theme = getFlag("--theme") ?? "fontSize";
-    console.log(toTailwindConfig(scale, { theme, fullConfig: true }));
+  try {
+    const formatter = getFormatter(formatName);
+    console.log(formatter(scale, { options: formatterOptions }));
     process.exit(0);
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : String(err);
+    console.error(`  Error: ${message}`);
+    process.exit(1);
   }
-
-  for (const [name, value] of Object.entries(scale)) {
-    console.log(`${name.padEnd(6)} ${value}`);
-  }
-  process.exit(0);
 }
 
 if (args.length < 2) {
