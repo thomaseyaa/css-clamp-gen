@@ -78,6 +78,42 @@ npx css-clamp-gen --scale tailwind --format tailwind > tailwind.fluid.cjs
 npx css-clamp-gen --scale tailwind --format tailwind --theme spacing
 ```
 
+### Output as CSS custom properties
+
+```ts
+import { buildScale, toCssVariables, TAILWIND_TYPOGRAPHY } from "css-clamp-gen";
+
+const scale = buildScale({ steps: TAILWIND_TYPOGRAPHY });
+console.log(toCssVariables(scale, { prefix: "fluid-" }));
+// :root {
+//   --fluid-xs: clamp(...);
+//   ...
+//   --fluid-_9xl: clamp(...);
+// }
+```
+
+Or from the CLI:
+
+```bash
+npx css-clamp-gen --scale tailwind --format css --prefix fluid- > tokens.css
+```
+
+### Output as DTCG tokens
+
+`css-clamp-gen` can emit [Design Tokens Community Group](https://design-tokens.github.io/community-group/format/)
+JSON to plug into Style Dictionary, Tokens Studio, etc.
+
+```ts
+import { buildScale, toDtcg, TAILWIND_TYPOGRAPHY } from "css-clamp-gen";
+
+const scale = buildScale({ steps: TAILWIND_TYPOGRAPHY });
+const json = toDtcg(scale, { group: "fontSize", type: "dimension" });
+```
+
+```bash
+npx css-clamp-gen --scale tailwind --format dtcg --group fontSize > fontSize.tokens.json
+```
+
 ### Modular scale (musical ratios)
 
 ```ts
