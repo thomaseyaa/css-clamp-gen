@@ -5,6 +5,19 @@
   --border: #ddd;
   --accent: #2563eb;
   --code-bg: #f4f4f5;
+  --input-bg: white;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0b0d;
+    --fg: #f4f4f5;
+    --muted: #a1a1aa;
+    --border: #27272a;
+    --accent: #60a5fa;
+    --code-bg: #18181b;
+    --input-bg: #18181b;
+  }
 }
 
 * {
@@ -52,7 +65,7 @@ input[type="range"] {
   padding: 0.4rem 0.5rem;
   border: 1px solid var(--border);
   border-radius: 4px;
-  background: white;
+  background: var(--input-bg);
   color: var(--fg);
 }
 
