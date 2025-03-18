@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { generateClamp } from "css-clamp-gen";
 import { ScalePanel } from "./ScalePanel";
+import { OutputPanel } from "./OutputPanel";
 
 export function App() {
   const [minSize, setMinSize] = useState(1);
@@ -91,6 +92,8 @@ export function App() {
           ))}
         </ul>
       </section>
+
+      <OutputPanel scale={scale} />
     </main>
   );
 }
