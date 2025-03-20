@@ -92,6 +92,32 @@ input[type="range"] {
   letter-spacing: 0.04em;
 }
 
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.panel-header h2 {
+  margin: 0;
+}
+
+.copy {
+  font: inherit;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--input-bg);
+  color: var(--fg);
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.copy:hover {
+  border-color: var(--accent);
+}
+
 select {
   font: inherit;
   padding: 0.4rem 0.5rem;

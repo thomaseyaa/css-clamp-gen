@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { getFormatter, listFormatters, type Scale } from "css-clamp-gen";
 
 export interface OutputPanelProps {
@@ -7,9 +7,12 @@ export interface OutputPanelProps {
 
 export function OutputPanel({ scale }: OutputPanelProps) {
   const formats = listFormatters();
-  const [format, setFormat] = useState<string>(formats.includes("tailwind") ? "tailwind" : formats[0]);
+  const [format, setFormat] = useState<string>(
+    formats.includes("tailwind") ? "tailwind" : formats[0],
+  );
   const [theme, setTheme] = useState("fontSize");
   const [prefix, setPrefix] = useState("");
+  const [copied, setCopied] = useState(false);
 
   const output = useMemo(() => {
     if (Object.keys(scale).length === 0) {
@@ -23,9 +26,25 @@ export function OutputPanel({ scale }: OutputPanelProps) {
     }
   }, [scale, format, theme, prefix]);
 
+  const handleCopy = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(output);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // Clipboard may not be available outside a secure context.
+      setCopied(false);
+    }
+  }, [output]);
+
   return (
     <section className="panel">
-      <h2>Output</h2>
+      <div className="panel-header">
+        <h2>Output</h2>
+        <button type="button" onClick={handleCopy} className="copy">
+          {copied ? "Copied" : "Copy"}
+        </button>
+      </div>
       <div className="grid">
         <label>
           Format
