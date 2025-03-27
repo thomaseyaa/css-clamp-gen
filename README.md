@@ -133,6 +133,20 @@ Supported ratios: `minor-second`, `major-second`, `minor-third`, `major-third`,
 `perfect-fourth`, `augmented-fourth`, `perfect-fifth`, `golden`. You can also
 pass any numeric ratio.
 
+## Playground
+
+A small Vite + React app lives in `playground/` for tweaking values and copying
+the generated `clamp()` / Tailwind / CSS / DTCG output.
+
+```bash
+cd playground
+npm install
+npm run dev
+```
+
+It imports the library straight from `../src` so you can iterate on the
+generator and see the result live.
+
 ## License
 
 MIT
