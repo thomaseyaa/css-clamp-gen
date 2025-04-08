@@ -34,6 +34,8 @@ export {
 } from "./output";
 export type { Formatter, FormatterContext } from "./output";
 
+export { format } from "./format";
+
 // Back-compat thin wrapper for the original 0.x API.
 import { buildScale } from "./scale";
 export function generateFluidScale(
