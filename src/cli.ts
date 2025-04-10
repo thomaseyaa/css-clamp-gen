@@ -3,7 +3,8 @@
 import { generateClamp } from "./index";
 import { buildScale } from "./scale";
 import { TAILWIND_TYPOGRAPHY } from "./typography";
-import { getFormatter, listFormatters } from "./output";
+import { listFormatters } from "./output";
+import { format } from "./format";
 
 const args = process.argv.slice(2);
 
@@ -74,8 +75,7 @@ if (scaleArg) {
   });
 
   try {
-    const formatter = getFormatter(formatName);
-    console.log(formatter(scale, { options: formatterOptions }));
+    console.log(format(formatName, scale, { options: formatterOptions }));
     process.exit(0);
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err);
