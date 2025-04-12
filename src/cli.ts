@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { writeFileSync } from "node:fs";
 import { generateClamp } from "./index";
 import { buildScale } from "./scale";
 import { TAILWIND_TYPOGRAPHY } from "./typography";
@@ -26,6 +27,7 @@ function help(): void {
     --theme <key>      Tailwind theme key (default: fontSize)
     --prefix <value>   Variable / utility prefix
     --group <key>      DTCG token group (default: fontSize)
+    --output <path>    Write the formatted result to a file (default: stdout)
 
   Examples:
     css-clamp-gen 1 2
@@ -75,7 +77,13 @@ if (scaleArg) {
   });
 
   try {
-    console.log(format(formatName, scale, { options: formatterOptions }));
+    const out = format(formatName, scale, { options: formatterOptions });
+    const outputPath = getFlag("--output");
+    if (outputPath) {
+      writeFileSync(outputPath, out.endsWith("\n") ? out : `${out}\n`);
+    } else {
+      console.log(out);
+    }
     process.exit(0);
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err);
