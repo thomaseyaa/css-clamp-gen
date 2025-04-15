@@ -8,6 +8,7 @@
   },
   "scripts": {
     "build": "tsc",
+    "pretest": "tsc",
     "test": "node --experimental-vm-modules node_modules/.bin/jest --config jest.config.js"
   },
   "keywords": [
