@@ -41,9 +41,13 @@ export function generateClamp(options: ClampOptions): string {
     // Edge case: rounded slope collapses to 0 (sizes almost equal). Fall back
     // to the intercept so we don't emit an empty `+ 0vw` term.
     preferred = `${interceptRem}rem`;
-  } else if (interceptRem >= 0) {
+  } else if (interceptRem === 0) {
+    // Drop a "0rem +" prefix when the intercept is exactly zero.
+    preferred = `${slopeVw}vw`;
+  } else if (interceptRem > 0) {
     preferred = `${interceptRem}rem + ${slopeVw}vw`;
   } else {
+    // Negative intercept: emit a subtraction instead of a leading minus sign.
     preferred = `${slopeVw}vw - ${round(Math.abs(interceptRem))}rem`;
   }
 
