@@ -1,28 +1,51 @@
 # css-clamp-gen
 
-Generate CSS `clamp()` values for fluid typography and spacing. No more guessing viewport breakpoints.
+Generate CSS `clamp()` values for fluid typography and spacing — and ship them
+straight to Tailwind, CSS custom properties, or DTCG design tokens. No more
+guessing viewport breakpoints.
 
-## Usage
+## Install
 
 ```bash
+npm i -D css-clamp-gen
+```
+
+## Quick start
+
+```bash
+# A single fluid value
 npx css-clamp-gen 1 2
-```
+#   clamp(1rem, 0.6667rem + 1.0417vw, 2rem)
 
-```
-  clamp(1rem, 0.6667rem + 1.0417vw, 2rem)
-```
-
-## Options
-
-```bash
-# Input in pixels
-npx css-clamp-gen 16 32 --px
-
-# Custom viewport range
-npx css-clamp-gen 1 3 --min-vp 375 --max-vp 1440
-
-# Generate a full Tailwind-style fluid type scale
+# A full Tailwind-style fluid type scale (xs..9xl)
 npx css-clamp-gen --scale tailwind
+
+# Drop it straight into a Tailwind config
+npx css-clamp-gen --scale tailwind --format tailwind > tailwind.fluid.cjs
+
+# Or as CSS variables
+npx css-clamp-gen --scale tailwind --format css --prefix fluid- > tokens.css
+
+# Or as DTCG design tokens
+npx css-clamp-gen --scale tailwind --format dtcg > fontSize.tokens.json
+```
+
+## CLI
+
+```
+css-clamp-gen <min> <max> [options]
+css-clamp-gen --scale <preset> [options]
+
+  --px               Input values are in px (default: rem)
+  --min-vp <value>   Min viewport in px (default: 320)
+  --max-vp <value>   Max viewport in px (default: 1280)
+  --root <value>     Root font size in px (default: 16)
+  --scale <preset>   Generate a full scale ("tailwind")
+  --format <fmt>     Output format: clamp | tailwind | css | dtcg
+  --theme <key>      Tailwind theme key (default: fontSize)
+  --prefix <value>   Variable / utility prefix
+  --group <key>      DTCG token group (default: fontSize)
+  --output <path>    Write the result to a file instead of stdout
 ```
 
 ## Programmatic API
@@ -46,7 +69,6 @@ const scale = buildScale({
     { name: "sm", min: 0.875, max: 1 },
     { name: "base", min: 1, max: 1.25 },
     { name: "lg", min: 1.25, max: 2 },
-    { name: "xl", min: 1.5, max: 3 },
   ],
 });
 ```
@@ -57,61 +79,6 @@ const scale = buildScale({
 import { buildScale, TAILWIND_TYPOGRAPHY } from "css-clamp-gen";
 
 const scale = buildScale({ steps: TAILWIND_TYPOGRAPHY });
-// { xs: "clamp(...)", sm: "...", base: "...", ..., "9xl": "..." }
-```
-
-### Output as Tailwind config
-
-```ts
-import { buildScale, toTailwindConfig, TAILWIND_TYPOGRAPHY } from "css-clamp-gen";
-
-const scale = buildScale({ steps: TAILWIND_TYPOGRAPHY });
-const snippet = toTailwindConfig(scale, { theme: "fontSize", fullConfig: true });
-// /** @type {import('tailwindcss').Config} */
-// module.exports = { theme: { extend: { fontSize: { xs: "clamp(...)", ... } } } };
-```
-
-Or straight from the CLI:
-
-```bash
-npx css-clamp-gen --scale tailwind --format tailwind > tailwind.fluid.cjs
-npx css-clamp-gen --scale tailwind --format tailwind --theme spacing
-```
-
-### Output as CSS custom properties
-
-```ts
-import { buildScale, toCssVariables, TAILWIND_TYPOGRAPHY } from "css-clamp-gen";
-
-const scale = buildScale({ steps: TAILWIND_TYPOGRAPHY });
-console.log(toCssVariables(scale, { prefix: "fluid-" }));
-// :root {
-//   --fluid-xs: clamp(...);
-//   ...
-//   --fluid-_9xl: clamp(...);
-// }
-```
-
-Or from the CLI:
-
-```bash
-npx css-clamp-gen --scale tailwind --format css --prefix fluid- > tokens.css
-```
-
-### Output as DTCG tokens
-
-`css-clamp-gen` can emit [Design Tokens Community Group](https://design-tokens.github.io/community-group/format/)
-JSON to plug into Style Dictionary, Tokens Studio, etc.
-
-```ts
-import { buildScale, toDtcg, TAILWIND_TYPOGRAPHY } from "css-clamp-gen";
-
-const scale = buildScale({ steps: TAILWIND_TYPOGRAPHY });
-const json = toDtcg(scale, { group: "fontSize", type: "dimension" });
-```
-
-```bash
-npx css-clamp-gen --scale tailwind --format dtcg --group fontSize > fontSize.tokens.json
 ```
 
 ### Modular scale (musical ratios)
@@ -120,32 +87,71 @@ npx css-clamp-gen --scale tailwind --format dtcg --group fontSize > fontSize.tok
 import { buildModularScale, buildScale } from "css-clamp-gen";
 
 const steps = buildModularScale({
-  base: 1, // 1rem
+  base: 1,
   ratio: "perfect-fourth", // 1.333
-  steps: 6, // base + 6 steps up
-  belowBase: 2, // 2 steps below (xs, sm)
+  steps: 6,
+  belowBase: 2,
 });
 
 const scale = buildScale({ steps });
 ```
 
 Supported ratios: `minor-second`, `major-second`, `minor-third`, `major-third`,
-`perfect-fourth`, `augmented-fourth`, `perfect-fifth`, `golden`. You can also
-pass any numeric ratio.
+`perfect-fourth`, `augmented-fourth`, `perfect-fifth`, `golden`. Numeric ratios
+are accepted too.
+
+### Outputs
+
+Every output format is exposed both as a dedicated helper and through a single
+`format(name, scale)` dispatcher backed by a registry.
+
+```ts
+import {
+  buildScale,
+  format,
+  toTailwindConfig,
+  toCssVariables,
+  toDtcg,
+  TAILWIND_TYPOGRAPHY,
+} from "css-clamp-gen";
+
+const scale = buildScale({ steps: TAILWIND_TYPOGRAPHY });
+
+// Direct helpers
+toTailwindConfig(scale, { theme: "fontSize", fullConfig: true });
+toCssVariables(scale, { prefix: "fluid-" });
+toDtcg(scale, { group: "fontSize", type: "dimension" });
+
+// Registry dispatcher (used by the CLI)
+format("tailwind", scale, { options: { theme: "spacing" } });
+format("css", scale, { options: { prefix: "fluid-" } });
+format("dtcg", scale, { options: { group: "fontSize" } });
+```
+
+You can register your own formatters too:
+
+```ts
+import { registerFormatter, format } from "css-clamp-gen";
+
+registerFormatter("scss", (scale) =>
+  Object.entries(scale)
+    .map(([name, value]) => `$fluid-${name}: ${value};`)
+    .join("\n"),
+);
+
+format("scss", scale);
+```
 
 ## Playground
 
 A small Vite + React app lives in `playground/` for tweaking values and copying
-the generated `clamp()` / Tailwind / CSS / DTCG output.
+the generated output live.
 
 ```bash
 cd playground
 npm install
 npm run dev
 ```
-
-It imports the library straight from `../src` so you can iterate on the
-generator and see the result live.
 
 ## License
 
