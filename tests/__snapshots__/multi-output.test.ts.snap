@@ -1,0 +1,121 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`multi-output snapshots clamp text dump is stable 1`] = `
+"xs     clamp(0.6875rem, 0.6667rem + 0.0065vw, 0.75rem)
+sm     clamp(0.8125rem, 0.7917rem + 0.0065vw, 0.875rem)
+base   clamp(0.9375rem, 0.9167rem + 0.0065vw, 1rem)
+lg     clamp(1.0625rem, 1.0417rem + 0.0065vw, 1.125rem)
+xl     clamp(1.1875rem, 1.1667rem + 0.0065vw, 1.25rem)
+2xl    clamp(1.375rem, 1.3333rem + 0.013vw, 1.5rem)
+3xl    clamp(1.625rem, 1.5417rem + 0.026vw, 1.875rem)
+4xl    clamp(2rem, 1.9167rem + 0.026vw, 2.25rem)
+5xl    clamp(2.5rem, 2.3333rem + 0.0521vw, 3rem)
+6xl    clamp(3.25rem, 3.0833rem + 0.0521vw, 3.75rem)
+7xl    clamp(4rem, 3.8333rem + 0.0521vw, 4.5rem)
+8xl    clamp(5rem, 4.6667rem + 0.1042vw, 6rem)
+9xl    clamp(6.5rem, 6rem + 0.1563vw, 8rem)"
+`;
+
+exports[`multi-output snapshots css variables are stable 1`] = `
+":root {
+  --fluid-xs: clamp(0.6875rem, 0.6667rem + 0.0065vw, 0.75rem);
+  --fluid-sm: clamp(0.8125rem, 0.7917rem + 0.0065vw, 0.875rem);
+  --fluid-base: clamp(0.9375rem, 0.9167rem + 0.0065vw, 1rem);
+  --fluid-lg: clamp(1.0625rem, 1.0417rem + 0.0065vw, 1.125rem);
+  --fluid-xl: clamp(1.1875rem, 1.1667rem + 0.0065vw, 1.25rem);
+  --fluid-_2xl: clamp(1.375rem, 1.3333rem + 0.013vw, 1.5rem);
+  --fluid-_3xl: clamp(1.625rem, 1.5417rem + 0.026vw, 1.875rem);
+  --fluid-_4xl: clamp(2rem, 1.9167rem + 0.026vw, 2.25rem);
+  --fluid-_5xl: clamp(2.5rem, 2.3333rem + 0.0521vw, 3rem);
+  --fluid-_6xl: clamp(3.25rem, 3.0833rem + 0.0521vw, 3.75rem);
+  --fluid-_7xl: clamp(4rem, 3.8333rem + 0.0521vw, 4.5rem);
+  --fluid-_8xl: clamp(5rem, 4.6667rem + 0.1042vw, 6rem);
+  --fluid-_9xl: clamp(6.5rem, 6rem + 0.1563vw, 8rem);
+}
+"
+`;
+
+exports[`multi-output snapshots dtcg document is stable 1`] = `
+"{
+  "fontSize": {
+    "xs": {
+      "$value": "clamp(0.6875rem, 0.6667rem + 0.0065vw, 0.75rem)",
+      "$type": "dimension"
+    },
+    "sm": {
+      "$value": "clamp(0.8125rem, 0.7917rem + 0.0065vw, 0.875rem)",
+      "$type": "dimension"
+    },
+    "base": {
+      "$value": "clamp(0.9375rem, 0.9167rem + 0.0065vw, 1rem)",
+      "$type": "dimension"
+    },
+    "lg": {
+      "$value": "clamp(1.0625rem, 1.0417rem + 0.0065vw, 1.125rem)",
+      "$type": "dimension"
+    },
+    "xl": {
+      "$value": "clamp(1.1875rem, 1.1667rem + 0.0065vw, 1.25rem)",
+      "$type": "dimension"
+    },
+    "2xl": {
+      "$value": "clamp(1.375rem, 1.3333rem + 0.013vw, 1.5rem)",
+      "$type": "dimension"
+    },
+    "3xl": {
+      "$value": "clamp(1.625rem, 1.5417rem + 0.026vw, 1.875rem)",
+      "$type": "dimension"
+    },
+    "4xl": {
+      "$value": "clamp(2rem, 1.9167rem + 0.026vw, 2.25rem)",
+      "$type": "dimension"
+    },
+    "5xl": {
+      "$value": "clamp(2.5rem, 2.3333rem + 0.0521vw, 3rem)",
+      "$type": "dimension"
+    },
+    "6xl": {
+      "$value": "clamp(3.25rem, 3.0833rem + 0.0521vw, 3.75rem)",
+      "$type": "dimension"
+    },
+    "7xl": {
+      "$value": "clamp(4rem, 3.8333rem + 0.0521vw, 4.5rem)",
+      "$type": "dimension"
+    },
+    "8xl": {
+      "$value": "clamp(5rem, 4.6667rem + 0.1042vw, 6rem)",
+      "$type": "dimension"
+    },
+    "9xl": {
+      "$value": "clamp(6.5rem, 6rem + 0.1563vw, 8rem)",
+      "$type": "dimension"
+    }
+  }
+}"
+`;
+
+exports[`multi-output snapshots tailwind config is stable 1`] = `
+"/** @type {import('tailwindcss').Config} */
+module.exports = {
+  theme: {
+    extend: {
+      fontSize: {
+          "xs": "clamp(0.6875rem, 0.6667rem + 0.0065vw, 0.75rem)",
+          "sm": "clamp(0.8125rem, 0.7917rem + 0.0065vw, 0.875rem)",
+          "base": "clamp(0.9375rem, 0.9167rem + 0.0065vw, 1rem)",
+          "lg": "clamp(1.0625rem, 1.0417rem + 0.0065vw, 1.125rem)",
+          "xl": "clamp(1.1875rem, 1.1667rem + 0.0065vw, 1.25rem)",
+          "2xl": "clamp(1.375rem, 1.3333rem + 0.013vw, 1.5rem)",
+          "3xl": "clamp(1.625rem, 1.5417rem + 0.026vw, 1.875rem)",
+          "4xl": "clamp(2rem, 1.9167rem + 0.026vw, 2.25rem)",
+          "5xl": "clamp(2.5rem, 2.3333rem + 0.0521vw, 3rem)",
+          "6xl": "clamp(3.25rem, 3.0833rem + 0.0521vw, 3.75rem)",
+          "7xl": "clamp(4rem, 3.8333rem + 0.0521vw, 4.5rem)",
+          "8xl": "clamp(5rem, 4.6667rem + 0.1042vw, 6rem)",
+          "9xl": "clamp(6.5rem, 6rem + 0.1563vw, 8rem)"
+        },
+    },
+  },
+};
+"
+`;
